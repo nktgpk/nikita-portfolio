@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 
@@ -21,6 +21,18 @@ export default function Home() {
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
   const [slideDirection, setSlideDirection] = useState("up");
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const active = projects.find(
+    (project) => project.id === activeProject
+  );
+
+  const mobileProject = projects[activeIndex];
+
+  const currentVideo = showreel
+    ? mobileVideos[0]
+    : mobileVideos[activeIndex];
+
   useEffect(() => {
     const media = window.matchMedia("(max-width: 700px)");
     const update = () => setIsMobile(media.matches);
@@ -30,6 +42,19 @@ export default function Home() {
 
     return () => media.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !isMobile) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    video.play().catch(() => {
+      // Safari may block autoplay until the user interacts.
+    });
+  }, [currentVideo, isMobile]);
 
   useEffect(() => {
     function handleSwipe(event: Event) {
@@ -64,15 +89,6 @@ export default function Home() {
     };
   }, [showreel, activeIndex]);
 
-  const active = projects.find(
-    (project) => project.id === activeProject
-  );
-
-  const mobileProject = projects[activeIndex];
-  const currentVideo = showreel
-    ? mobileVideos[0]
-    : mobileVideos[activeIndex];
-
   function handleProjectTap(index: number) {
     if (index !== activeIndex || showreel) {
       setActiveIndex(index);
@@ -95,6 +111,7 @@ export default function Home() {
     return (
       <main className="mobile-feed">
         <video
+          ref={videoRef}
           key={currentVideo}
           className={`mobile-feed-video slide-${slideDirection}`}
           src={currentVideo}

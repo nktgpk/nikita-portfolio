@@ -1314,6 +1314,10 @@ body {
 ================================= */
 
 .mobile-menu {
+  display: block;
+}
+
+.mobile-menu-button {
   display: none;
 }
 
