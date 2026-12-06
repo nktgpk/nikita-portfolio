@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 
@@ -15,10 +15,12 @@ const mobileVideos = [
 
 export default function Home() {
   const [activeProject, setActiveProject] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
   const [showreel, setShowreel] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
+  const [slideDirection, setSlideDirection] = useState("up");
+
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const active = projects.find(
     (project) => project.id === activeProject
@@ -30,21 +32,30 @@ export default function Home() {
     ? mobileVideos[0]
     : mobileVideos[activeIndex];
 
+  // Try to start the mobile video whenever the selected clip changes.
+  // The video element is already present in the initial HTML.
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 700px)");
-    const update = () => setIsMobile(media.matches);
+    if (!window.matchMedia("(max-width: 700px)").matches) return;
 
-    update();
-    media.addEventListener("change", update);
+    const video = videoRef.current;
+    if (!video) return;
 
-    return () => media.removeEventListener("change", update);
-  }, []);
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
 
+    video.play().catch(() => {
+      // The browser may require user interaction before playback.
+    });
+  }, [currentVideo]);
+
+  // Mobile feed swipe navigation
   useEffect(() => {
     function handleSwipe(event: Event) {
       const customEvent = event as CustomEvent;
       const direction = customEvent.detail.direction;
 
+      setSlideDirection(direction);
       setExpandedProject(null);
 
       if (direction === "up") {
@@ -52,9 +63,7 @@ export default function Home() {
           setShowreel(false);
           setActiveIndex(0);
         } else {
-          setActiveIndex(
-            (current) => (current + 1) % mobileVideos.length
-          );
+          setActiveIndex((current) => (current + 1) % mobileVideos.length);
         }
       } else {
         if (showreel) return;
@@ -92,12 +101,14 @@ export default function Home() {
     setExpandedProject(index);
   }
 
-  if (isMobile) {
-    return (
+  return (
+    <>
+      {/* MOBILE HOMEPAGE */}
       <main className="mobile-feed">
         <video
+          ref={videoRef}
           key={currentVideo}
-          className="mobile-feed-video"
+          className={`mobile-feed-video slide-${slideDirection}`}
           src={currentVideo}
           autoPlay
           muted
@@ -124,50 +135,49 @@ export default function Home() {
           ))}
         </section>
       </main>
-    );
-  }
 
-  return (
-    <main className="homepage">
-      {active && (
-        <video
-          key={active.id}
-          className="background-video"
-          src={active.video}
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
-      )}
+      {/* DESKTOP HOMEPAGE */}
+      <main className="homepage">
+        {active && (
+          <video
+            key={active.id}
+            className="background-video"
+            src={active.video}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        )}
 
-      <div className="video-overlay" />
+        <div className="video-overlay" />
 
-      <section
-        className="project-list"
-        onMouseLeave={() => setActiveProject(null)}
-      >
-        {projects.map((project) => (
-          <Link
-            key={project.id}
-            href={
-              project.slug === "#"
-                ? "#"
-                : `/projects/${project.slug}`
-            }
-            className={`project-row ${
-              activeProject === project.id ? "active" : ""
-            }`}
-            onMouseEnter={() => setActiveProject(project.id)}
-            onFocus={() => setActiveProject(project.id)}
-          >
-            <span className="project-name">{project.name}</span>
-            <span className="project-year">
-              {project.year ?? ""}
-            </span>
-          </Link>
-        ))}
-      </section>
-    </main>
+        <section
+          className="project-list"
+          onMouseLeave={() => setActiveProject(null)}
+        >
+          {projects.map((project) => (
+            <Link
+              key={project.id}
+              href={
+                project.slug === "#"
+                  ? "#"
+                  : `/projects/${project.slug}`
+              }
+              className={`project-row ${
+                activeProject === project.id ? "active" : ""
+              }`}
+              onMouseEnter={() => setActiveProject(project.id)}
+              onFocus={() => setActiveProject(project.id)}
+            >
+              <span className="project-name">{project.name}</span>
+              <span className="project-year">
+                {project.year ?? ""}
+              </span>
+            </Link>
+          ))}
+        </section>
+      </main>
+    </>
   );
 }
