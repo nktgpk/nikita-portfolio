@@ -1308,3 +1308,653 @@ body {
   height: 500px;
   object-fit: cover;
 }
+
+/* =================================
+   MOBILE FULLSCREEN VIDEO FEED
+================================= */
+
+.mobile-menu {
+  display: none;
+}
+
+.mobile-feed {
+  display: none;
+}
+
+@media (max-width: 700px) {
+    html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .site-shell {
+    width: 100%;
+    min-height: 100svh;
+    height: auto;
+    overflow: visible;
+  }
+  .site-header {
+    top: 26px;
+    left: 6vw;
+    right: 6vw;
+    align-items: flex-start;
+    z-index: 200;
+  }
+
+  .site-header .logo {
+    font-size: 16px;
+    transition: font-size 300ms ease;
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    pointer-events: auto;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    width: 32px;
+    height: 28px;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mobile-menu-button span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .mobile-menu .main-navigation {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+    margin-top: 12px;
+    overflow: hidden;
+    max-height: 120px;
+    opacity: 1;
+    transition: max-height 300ms ease, opacity 300ms ease;
+  }
+
+  .mobile-menu .main-navigation a {
+    font-family: var(--font-cormorant), serif;
+    font-size: 14px;
+    font-style: normal;
+    line-height: 1.2;
+  }
+
+  .mobile-menu-closed .mobile-menu .main-navigation {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+    margin-top: 0;
+  }
+
+  .mobile-menu-closed .site-header .logo {
+    font-size: 13px;
+  }
+
+  .site-header .main-navigation {
+    position: static;
+  }
+
+  .site-shell .theme-toggle {
+    display: none;
+  }
+
+  .homepage {
+    display: none !important;
+  }
+
+  .mobile-feed {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    background: #080808;
+    touch-action: none;
+    z-index: 1;
+  }
+
+  .mobile-feed-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+  }
+
+  .mobile-feed-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.12),
+      transparent 25%,
+      transparent 65%,
+      rgba(0, 0, 0, 0.16)
+    );
+  }
+
+  .mobile-project-title {
+    position: absolute;
+    left: 6vw;
+    bottom: 12vh;
+    z-index: 5;
+    color: #fff;
+    font-family: var(--font-cormorant), serif;
+    font-size: 20px;
+    font-style: normal;
+    text-decoration: none;
+  }
+
+  .slide-up {
+    animation: mobileSlideUp 350ms ease both;
+  }
+
+  .slide-down {
+    animation: mobileSlideDown 350ms ease both;
+  }
+
+  @keyframes mobileSlideUp {
+    from {
+      transform: translateY(8%);
+      opacity: 0.7;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes mobileSlideDown {
+    from {
+      transform: translateY(-8%);
+      opacity: 0.7;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* =================================
+   MOBILE PROJECT LIST + CONTROLS
+================================= */
+
+@media (max-width: 700px) {
+  /* Hamburger uses the same colour as the text */
+  .mobile-menu-button {
+    color: var(--page-text);
+  }
+
+  .mobile-menu-button span {
+    background: currentColor;
+  }
+
+  /* Restore the light/dark switch */
+  .site-shell .theme-toggle {
+    display: block;
+    right: 6vw;
+    bottom: 28px;
+    z-index: 210;
+    color: var(--page-text);
+    font-size: 13px;
+  }
+
+  /* Fullscreen video */
+  .mobile-feed {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    background: #080808;
+    z-index: 1;
+  }
+
+  .mobile-feed-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+  }
+
+  .mobile-feed-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  /* Always-visible project list */
+  .mobile-project-list {
+    position: absolute;
+    left: 6vw;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .mobile-project-item {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.48);
+    font-family: var(--font-cormorant), serif;
+    font-size: 19px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 250ms ease,
+      font-size 250ms ease,
+      opacity 250ms ease;
+  }
+
+  .mobile-project-item.is-active {
+    color: rgba(255, 255, 255, 1);
+  }
+
+  .mobile-project-item.is-expanded {
+    font-size: 25px;
+  }
+
+  /* Light theme */
+  .site-shell.light .mobile-project-item {
+    color: rgba(0, 0, 0, 0.48);
+  }
+
+  .site-shell.light .mobile-project-item.is-active {
+    color: #000;
+  }
+
+  .site-shell.light .mobile-feed-shade {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .site-shell.light .mobile-menu-button span {
+    background: #000;
+  }
+
+  .site-shell.light .mobile-menu-button {
+    color: #000;
+  }
+
+  .site-shell.light .mobile-menu .main-navigation a {
+    color: #000;
+  }
+
+  .site-shell.light .mobile-project-item {
+    color: rgba(0, 0, 0, 0.48);
+  }
+
+  .site-shell.light .mobile-project-item.is-active {
+    color: #000;
+  }
+}
+
+/* =================================
+   MOBILE TYPOGRAPHY
+================================= */
+
+@media (max-width: 700px) {
+  .mobile-project-list {
+    gap: 4px;
+  }
+
+  .mobile-project-item {
+    font-family: var(--font-cormorant), serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.2;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+    letter-spacing: 0;
+    padding: 0;
+    transition:
+      color 250ms ease,
+      font-size 250ms ease;
+  }
+
+  .mobile-project-item.is-expanded {
+    font-size: 15px;
+  }
+
+  /* Keep numerals at the same height as letters */
+  .mobile-project-item,
+  .mobile-project-item * {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+  }
+}
+
+/* =================================
+   MOBILE MENU ANIMATION
+================================= */
+
+@media (max-width: 700px) {
+  .mobile-menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 90px;
+    min-height: 20px;
+    pointer-events: auto;
+  }
+
+  .mobile-menu-button {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    width: 25px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--page-text);
+    cursor: pointer;
+    transition: opacity 250ms ease, transform 350ms ease;
+  }
+
+  .mobile-menu-button span {
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right center;
+    transition:
+      transform 350ms ease,
+      opacity 200ms ease,
+      width 350ms ease;
+  }
+
+  /* The three stripes disappear when the menu opens */
+  .mobile-menu-open .mobile-menu-button {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-5px);
+  }
+
+  .mobile-menu-closed .mobile-menu-button {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-menu .main-navigation {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    width: max-content;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.2;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-5px);
+    transition:
+      opacity 300ms ease,
+      transform 350ms ease,
+      visibility 300ms ease;
+  }
+
+  .mobile-menu-open .mobile-menu .main-navigation {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobile-menu-closed .mobile-menu .main-navigation {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-5px);
+  }
+
+  .mobile-menu .main-navigation a {
+    color: var(--page-text);
+    font-size: 12px;
+    font-style: normal;
+    white-space: nowrap;
+  }
+
+  .site-shell .mobile-menu-button {
+    color: var(--page-text);
+  }
+}
+
+/* =================================
+   MOBILE HEADER ALIGNMENT + SCROLL
+================================= */
+
+@media (max-width: 700px) {
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 6vw;
+    min-height: 70px;
+    transition: transform 300ms ease;
+  }
+
+  .site-header .logo {
+    display: block;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    font-size: 13px;
+  }
+
+  .mobile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    min-height: 20px;
+  }
+
+  .mobile-menu-button {
+    margin: 0;
+    transform: none !important;
+  }
+
+  .mobile-menu .main-navigation {
+    top: 0;
+  }
+
+  /* Header hides and returns on pages other than homepage */
+  .header-hidden .site-header {
+    transform: translateY(-110%);
+  }
+
+  .header-visible .site-header {
+    transform: translateY(0);
+  }
+
+  /* Homepage header stays visible */
+  .header-visible .site-header {
+    transition: transform 300ms ease;
+  }
+}
+/* FINAL MOBILE HEADER POSITIONING */
+@media (max-width: 700px) {
+  .site-header {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Keep the logo identical in both menu states */
+  .site-header .logo,
+  .mobile-menu-closed .site-header .logo {
+    font-size: 13px;
+    line-height: 1;
+    transition: none;
+  }
+
+  /* Fixed anchor for both hamburger and navigation */
+  .mobile-menu {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: 90px;
+    min-width: 90px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hamburger occupies the top-right anchor */
+  .mobile-menu-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 25px;
+    height: 20px;
+    margin: 0;
+  }
+
+  /* Navigation replaces hamburger at exactly the same position */
+  .mobile-menu .main-navigation {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .mobile-menu-open .mobile-menu-button {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobile-menu-closed .mobile-menu-button {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}/* CONTENT PAGES — NATURAL HEADER SCROLL */
+@media (max-width: 700px) {
+  .site-shell:not(.home-page) .site-header {
+    position: absolute;
+    transform: none;
+    transition: none;
+  }
+
+  .site-shell:not(.home-page).header-hidden .site-header,
+  .site-shell:not(.home-page).header-visible .site-header {
+    transform: none;
+  }
+}/* =================================
+   MOBILE PAGE LAYOUT ADJUSTMENTS
+================================= */
+
+@media (max-width: 700px) {
+
+  /* ALL FILMS — centered column, left-aligned content */
+  .films-page {
+    padding: 120px 6vw 40px;
+  }
+
+  .films-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    row-gap: 28px;
+    text-align: left;
+  }
+
+  .film-card {
+    width: 100%;
+    text-align: left;
+  }
+
+  .film-card-title {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+   /* OFFCUTS — two columns with tighter spacing */
+  .offcuts-page {
+    padding: 120px 6vw 40px;
+  }
+
+  .offcuts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    column-gap: 10px;
+    row-gap: 10px;
+    margin: 0;
+  }
+
+  .offcuts-column {
+    gap: 10px;
+  }
+
+  /* INFO — smaller portrait */
+  .portrait-image {
+    height: 300px;
+    width: auto;
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  .portrait-placeholder {
+    margin-bottom: 30px;
+  }
+}
