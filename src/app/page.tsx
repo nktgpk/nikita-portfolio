@@ -6,7 +6,7 @@ import Link from "next/link";
 import { projects } from "@/data/projects";
 
 const mobileVideos = [
-  "/videos/mobile-01.mp4",
+  "/videos/offcut-01.mp4",
   "/videos/mobile-02.mp4",
   "/videos/mobile-03.mp4",
   "/videos/mobile-04.mp4",
