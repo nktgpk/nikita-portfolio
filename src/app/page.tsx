@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 
 const mobileVideos = [
-  "/videos/offcut-01.mp4",
+  "/videos/mobile-01.mp4",
   "/videos/mobile-02.mp4",
   "/videos/mobile-03.mp4",
   "/videos/mobile-04.mp4",
@@ -19,9 +19,6 @@ export default function Home() {
   const [showreel, setShowreel] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
-  const [slideDirection, setSlideDirection] = useState("up");
-
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   const active = projects.find(
     (project) => project.id === activeProject
@@ -44,24 +41,10 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !isMobile) return;
-
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-
-    video.play().catch(() => {
-      // Safari may block autoplay until the user interacts.
-    });
-  }, [currentVideo, isMobile]);
-
-  useEffect(() => {
     function handleSwipe(event: Event) {
       const customEvent = event as CustomEvent;
       const direction = customEvent.detail.direction;
 
-      setSlideDirection(direction);
       setExpandedProject(null);
 
       if (direction === "up") {
@@ -69,7 +52,9 @@ export default function Home() {
           setShowreel(false);
           setActiveIndex(0);
         } else {
-          setActiveIndex((current) => (current + 1) % mobileVideos.length);
+          setActiveIndex(
+            (current) => (current + 1) % mobileVideos.length
+          );
         }
       } else {
         if (showreel) return;
@@ -111,9 +96,8 @@ export default function Home() {
     return (
       <main className="mobile-feed">
         <video
-          ref={videoRef}
           key={currentVideo}
-          className={`mobile-feed-video slide-${slideDirection}`}
+          className="mobile-feed-video"
           src={currentVideo}
           autoPlay
           muted
